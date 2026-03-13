@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #118E79;
+  --color-secondary: #F59E0B;
+  
+  --color-bg-light: #F3F4F6;
+  --color-bg-dark: #0F172A;
+  
+  --color-surface-light: #FFFFFF;
+  --color-surface-dark: #1E293B;
+  
+  --color-border-light: #E2E8F0;
+  --color-border-dark: #334155;
+  
+  --color-text-main-light: #1E293B;
+  --color-text-main-dark: #F8FAFC;
+  
+  --color-text-muted-light: #64748B;
+  --color-text-muted-dark: #94A3B8;
+
+  /* Overrides for html2canvas oklab compatibility */
+  --color-green-100: #dcfce7;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-red-100: #fee2e2;
+  --color-red-50: #fef2f2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-gray-100: #f3f4f6;
+  --color-gray-700: #374151;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-light text-text-main-light font-sans antialiased;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-section, .print-section * {
+    visibility: visible;
+  }
+  .print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  /* Reset modal containers for printing */
+  .fixed {
+    position: absolute !important;
+    background: transparent !important;
+  }
+  .max-h-\[90vh\] {
+    max-height: none !important;
+  }
+  .overflow-hidden, .overflow-y-auto {
+    overflow: visible !important;
+  }
+}
